@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convertisseur de longueurs, de masses et de températures.">
+  <title>Convertisseur d’unités</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <p class="brand">
+      <img src="logo.svg" alt="Logo du convertisseur : deux flèches opposées" width="40" height="40">
+      <span>Mesura</span>
+    </p>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-list">
+        <li><a href="#convertisseur">Convertisseur</a></li>
+        <li><a href="#reperes">Repères</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="convertisseur" class="hero" aria-labelledby="main-title">
+      <h1 id="main-title">Convertisseur d’unités</h1>
+      <p class="intro">Longueur, masse ou température : le résultat s’affiche pendant la saisie.</p>
+
+      <form id="converter-form" class="card" novalidate>
+        <fieldset class="categories">
+          <legend class="visually-hidden">Catégorie de conversion</legend>
+          <input class="visually-hidden" type="radio" name="category" id="category-length" value="length" checked>
+          <label for="category-length">Longueur</label>
+          <input class="visually-hidden" type="radio" name="category" id="category-mass" value="mass">
+          <label for="category-mass">Masse</label>
+          <input class="visually-hidden" type="radio" name="category" id="category-temperature" value="temperature">
+          <label for="category-temperature">Température</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="value">Valeur à convertir</label>
+          <input type="text" id="value" inputmode="decimal" maxlength="20" autocomplete="off"
+                 placeholder="Ex. : 12,5" aria-describedby="error-message">
+          <p id="error-message" class="error-message" role="alert"></p>
+        </div>
+
+        <div class="units">
+          <div class="field">
+            <label for="from-unit">De</label>
+            <select id="from-unit"></select>
+          </div>
+
+          <button type="button" id="swap-button" class="swap-button" aria-label="Inverser les unités">⇄</button>
+
+          <div class="field">
+            <label for="to-unit">Vers</label>
+            <select id="to-unit"></select>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <label for="result">Résultat</label>
+          <output id="result" for="value from-unit to-unit">—</output>
+          <p id="hint" class="hint"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="reperes" class="landmarks" aria-labelledby="landmarks-title">
+      <h2 id="landmarks-title">Quelques repères</h2>
+      <div class="landmark-grid">
+        <article class="landmark">
+          <h3>Longueur</h3>
+          <p>Le mètre est l’unité de base. Un pouce vaut exactement 2,54 cm.</p>
+        </article>
+        <article class="landmark">
+          <h3>Masse</h3>
+          <p>Le kilogramme est l’unité de base. Une livre vaut environ 453,6 g.</p>
+        </article>
+        <article class="landmark">
+          <h3>Température</h3>
+          <p>Le zéro absolu (0 K, soit −273,15 °C) est la limite la plus basse.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Projet individuel de développement web. Réalisé par Hibatollah ben aissa, 2026.</p>
+  </footer>
+</body>
+</html>
